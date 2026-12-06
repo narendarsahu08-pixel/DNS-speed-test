@@ -43,7 +43,7 @@ processes. This approach offers several advantages:
 
 Experience DNS Speed Test locally:
 
-1. Clone the repository: `git clone https://github.com/BrainicHQ/DoHSpeedTest.git`
+1. Clone the repository: `https://github.com/narendarsahu08-pixel/dnsspeedtest.git`
 2. Open `index.html` in your browser to initiate the testing.
 
 
