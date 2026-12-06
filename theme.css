@@ -1,0 +1,71 @@
+/* Signal theme: visual layer on top of Tailwind. Does not touch script.js logic. */
+:root{--bg:#f2f5f1;--bgd:#f7faf8;--ink:#0b1a14;--mut:#51635a;--card:rgba(255,255,255,.78);--line:rgba(11,26,20,.12);--a1:#00b37a;--a1b:#4fe0ae;--a2:#4f6bff;--a3:#e8890c;--spot:rgba(0,179,122,.16)}
+html.dark{--bg:#060a12;--bgd:#0b121d;--ink:#e8f1ee;--mut:#8fa39b;--card:rgba(14,21,33,.8);--line:rgba(160,200,185,.14);--a1:#3df5b0;--a1b:#b4ffe0;--a2:#7b8cff;--a3:#ffb454;--spot:rgba(61,245,176,.14)}
+html{background:var(--bg)}
+html body{background:transparent!important;color:var(--ink);font-family:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+.fx-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg);pointer-events:none}
+.fx-bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:26px 26px}
+.fx-bg i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.45;animation:drift 30s ease-in-out infinite alternate;will-change:transform}
+.fx-bg i:nth-child(1){--c:var(--a1);left:-25vmax;top:-30vmax}
+.fx-bg i:nth-child(2){--c:var(--a2);right:-30vmax;top:10vmax;animation-delay:-9s;opacity:.3}
+.fx-bg i:nth-child(3){--c:var(--a3);left:20vmax;bottom:-45vmax;animation-delay:-18s;opacity:.18}
+@media(max-width:640px){.fx-bg i:nth-child(n+2){display:none}}
+.fx-cursor{position:fixed;left:0;top:0;width:420px;height:420px;z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,var(--spot),transparent);opacity:0;transition:opacity .4s;will-change:transform}
+.fx-cursor.on{opacity:1}
+/* nav */
+html body nav{top:10px!important;left:10px!important;right:10px!important;max-width:960px;margin:0 auto;height:3.25rem;border-radius:999px;border:1px solid var(--line)!important;background:var(--card)!important;backdrop-filter:none!important;padding-inline:1rem!important}
+main{padding-top:4.5rem!important}
+/* hero */
+#heroTitle{font-size:clamp(2.7rem,10vw,5.4rem)!important;font-weight:800!important;letter-spacing:-.045em;line-height:.98!important;max-width:11ch!important;color:var(--ink)}
+#heroTitle .w{display:inline-block;white-space:nowrap}
+#heroTitle .ch{display:inline-block;animation:chIn .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*30ms + 120ms)}
+main>section:first-child p{color:var(--mut)!important}
+.fx-meta{margin-top:.9rem;font-size:.85rem;color:var(--mut)}
+.fx-cta{position:relative;display:inline-block}
+.ping{position:absolute;inset:0;border-radius:999px;border:1.5px solid var(--a1);opacity:0;animation:ping 3.4s ease-out infinite;pointer-events:none}
+.ping.p2{animation-delay:1.7s}
+.fx-running .ping{animation-duration:1.3s}
+html body #checkButton{background:linear-gradient(135deg,var(--a1),var(--a1b))!important;color:#04130d!important;border-radius:999px!important;padding:.95rem 2.5rem!important;font-weight:700!important;box-shadow:0 12px 32px -12px var(--a1)!important;position:relative;transition:transform .2s,box-shadow .2s}
+#checkButton:not(:disabled):hover{transform:translateY(-2px) scale(1.03)}
+#checkButton:not(:disabled):active{transform:scale(.97)}
+/* progress */
+#progressContainer>div:last-child{height:6px!important;background:var(--line)!important}
+html body #progressFill{background:linear-gradient(90deg,var(--a1),var(--a2))!important;position:relative;overflow:hidden}
+#progressFill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:shim 1.2s linear infinite}
+/* cards: hover spotlight + animated border */
+.fx-card{position:relative;overflow:hidden;border-radius:1.1rem!important;border:1px solid var(--line)!important;background:transparent!important}
+.fx-card::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 68%,var(--a1) 82%,var(--a2) 92%,transparent);opacity:0;transition:opacity .35s;animation:spin 6s linear infinite;animation-play-state:paused}
+.fx-card::after{content:"";position:absolute;inset:1px;border-radius:calc(1.1rem - 1px);background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),var(--spot),transparent 70%),var(--card)}
+.fx-card>*{position:relative;z-index:1}
+.fx-card:hover::before,.fx-glow::before{opacity:1;animation-play-state:running}
+#topResults>div>div:first-child{background:transparent!important;border-color:var(--line)!important}
+#topResults h2,#resultsTable th{text-transform:none!important;letter-spacing:0!important;font-size:.82rem!important;color:var(--mut)!important}
+#topResults h2{font-size:1rem!important;color:var(--ink)!important}
+#rankingList li{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+#rankingList li:first-child{background:linear-gradient(90deg,var(--spot),transparent)}
+#rankingList li:first-child>span:first-child{color:var(--a3)!important;font-size:1.9rem;line-height:1}
+#resultsTable thead tr{background:transparent!important}
+#resultsTable th[data-sortable]:hover{background:var(--spot)!important}
+#resultsBody tr:not(.details-row):hover{background:var(--spot)!important}
+#resultsBody .details-row td{background:rgba(127,127,127,.06)!important}
+#tableSection,#chartSection{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.row-enter{animation:rise .4s cubic-bezier(.2,.8,.2,1) both!important}
+/* reveal */
+.fx [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.fx [data-reveal].in,.fx-reduce [data-reveal]{opacity:1;transform:none}
+/* drawer */
+html body #settingsDrawer{background:var(--bgd)!important;border-left:1px solid var(--line)!important}
+#settingsDrawer[open]{animation:slide .32s cubic-bezier(.2,.8,.2,1)}
+#settingsDrawer[open]::backdrop{animation:fade .3s both}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--a1)!important;outline-offset:2px}
+@keyframes drift{to{transform:translate3d(8vmax,6vmax,0) scale(1.12)}}
+@keyframes chIn{from{opacity:0;transform:translate3d(0,70%,0) rotate(7deg)}to{opacity:1;transform:none}}
+@keyframes ping{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(1.9,2.6)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes rise{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+@keyframes slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.fx-lite .fx-bg i,.fx-lite .fx-card::before,.fx-lite #progressFill::after{animation:none}
+.fx-lite .ping,.fx-lite .fx-cursor{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ping{display:none}}
